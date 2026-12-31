@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>التبديل والإرجاع | نول</title>
+    <meta name="description" content="ألبسة يومية بقصّات مريحة وأقمشة تدوم.">
+    <meta property="og:title" content="التبديل والإرجاع">
+    <meta property="og:site_name" content="نول">
+    <meta name="theme-color" content="#1b2b4b">
+        <link rel="canonical" href="https://muath-gh.github.io/nawl-store/page/exchange">
+    <link rel="icon" href="/nawl-store/favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="style" href="/nawl-store/build/assets/theme-D5_dEyL7.css" /><link rel="modulepreload" as="script" href="/nawl-store/build/assets/app-DSjN5Lgm.js" /><link rel="stylesheet" href="/nawl-store/build/assets/theme-D5_dEyL7.css" data-navigate-track="reload" /><script type="module" src="/nawl-store/build/assets/app-DSjN5Lgm.js" data-navigate-track="reload"></script>    
+    <meta name="robots" content="noindex">
+    <script defer src="/nawl-store/demo/data.js?v=62ee712f"></script>
+    <script defer src="/nawl-store/demo/demo.js?v=62ee712f"></script>
+    <script defer src="/nawl-store/demo/focus.min.js?v=62ee712f"></script>
+    <script defer src="/nawl-store/demo/alpine.min.js?v=62ee712f"></script>
+</head>
+<body>
+    <a class="skip" href="#main">انتقل إلى المحتوى</a>
+    <div class="announce" x-data="rotate(3)">
+                    <span :class="index === 0 && 'on'" class="on">الدفع عند الاستلام في كل المحافظات</span>
+                    <span :class="index === 1 && 'on'" class="">توصيل مجاني للطلبات من 50 دينارًا</span>
+                    <span :class="index === 2 && 'on'" class="">تبديل المقاس خلال 7 أيام</span>
+            </div>
+    <header class="site-header" x-data="{ menu: false, search: false, away: false }" x-init="away = scrollY > 24" @scroll.window.passive="away = scrollY > 24" :class="away && 'away'" @keydown.escape.window="menu = search = false">
+    <div class="bar">
+        <button type="button" class="icon-btn only-small" @click="menu = true" aria-label="القائمة"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+</button>
+        <a class="brand" href="/nawl-store/">نول</a>
+        <nav class="nav only-large" aria-label="الأقسام">
+                            <a href="/nawl-store/c/women" >نسائي</a>
+                            <a href="/nawl-store/c/men" >رجالي</a>
+                            <a href="/nawl-store/c/coats" >معاطف</a>
+                            <a href="/nawl-store/c/denim" >جينز</a>
+                            <a href="/nawl-store/c/knitwear" >صوف وتريكو</a>
+                        <a class="nav-offers" href="/nawl-store/offers" >العروض</a>
+        </nav>
+        <div class="bar-tools">
+        <form class="search only-large" action="/nawl-store/shop" role="search">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" name="q" value="" placeholder="ابحث عن منتج" aria-label="ابحث في المتجر">
+        </form>
+        <button type="button" class="icon-btn only-small" @click="search = !search; $nextTick(() => search && $refs.q.focus())" aria-label="بحث" :aria-expanded="search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+</button>
+        <button type="button" class="cart-btn" x-data="{ count: 0 }" @cart-count.window="count = $event.detail.count"
+            @click="$dispatch('open-cart')" :aria-label="`السلة، العدد ${count}`">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+<span class="only-large">السلة</span><b x-text="count" x-show="count" x-cloak></b>
+        </button>
+        </div>
+    </div>
+
+    <form class="search small-search" x-show="search" x-cloak x-transition.opacity action="/nawl-store/shop" role="search">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input x-ref="q" type="search" name="q" placeholder="ابحث عن منتج" aria-label="ابحث في المتجر">
+    </form>
+
+    <template x-teleport="body">
+        <div class="overlay" x-show="menu" x-cloak x-transition.opacity @click.self="menu = false">
+            <nav class="drawer drawer-start" x-show="menu" x-trap.noscroll="menu" x-transition:enter-start="off" x-transition:leave-end="off" aria-label="القائمة">
+                <header><strong class="brand">نول</strong><button type="button" class="icon-btn" @click="menu = false" aria-label="إغلاق"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</button></header>
+                <div class="menu-links">
+                    <div class="menu-tiles"><a href="/nawl-store/c/women"><img src="/nawl-store/storage/1/conversions/blazer-2-medium.webp" alt="" loading="lazy"><span>نسائي</span></a><a href="/nawl-store/c/men"><img src="/nawl-store/storage/2/conversions/olive-shirt-medium.webp" alt="" loading="lazy"><span>رجالي</span></a><a href="/nawl-store/c/coats"><img src="/nawl-store/storage/3/conversions/long-coat-2-medium.webp" alt="" loading="lazy"><span>معاطف</span></a><a href="/nawl-store/c/denim"><img src="/nawl-store/storage/4/conversions/jeans-medium.webp" alt="" loading="lazy"><span>جينز</span></a><a href="/nawl-store/c/knitwear"><img src="/nawl-store/storage/5/conversions/red-knits-medium.webp" alt="" loading="lazy"><span>صوف وتريكو</span></a></div>
+                    <a href="/nawl-store/shop">كل المنتجات<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+</a>
+                    <a class="nav-offers" href="/nawl-store/offers">العروض<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+</a>
+                </div>
+            </nav>
+        </div>
+    </template>
+</header>
+    <main id="main"><div class="wrap page narrow"><h1 class="page-title">التبديل والإرجاع</h1><div class="prose"><p>يمكنك تبديل المقاس خلال 7 أيام من الاستلام، ما دامت القطعة غير ملبوسة وعليها بطاقتها.</p><p>للتبديل، راسلنا برقم الطلب والمقاس الذي تريده.</p></div></div></main>
+    <footer class="site-footer">
+    <div class="wrap">
+        <div class="about">
+            <strong class="brand">نول</strong>
+            <p>ألبسة يومية بقصّات مريحة وأقمشة تدوم.</p>
+        </div>
+        <nav aria-label="أقسام المتجر">
+            <h2>تسوّق</h2>
+            <a href="/nawl-store/c/women">نسائي</a><a href="/nawl-store/c/men">رجالي</a><a href="/nawl-store/c/coats">معاطف</a><a href="/nawl-store/c/denim">جينز</a><a href="/nawl-store/c/knitwear">صوف وتريكو</a>        </nav>
+        <nav aria-label="مساعدة">
+            <h2>مساعدة</h2>
+            <a href="/nawl-store/page/delivery">التوصيل والدفع</a><a href="/nawl-store/page/exchange">التبديل والإرجاع</a>        </nav>
+            </div>
+    <p class="legal">© 2026 نول</p>
+</footer>
+    <div x-data="{ open: false }" @open-cart.window="open = true" @keydown.escape.window="open = false">
+    <div class="overlay" x-show="open" x-cloak x-transition.opacity @click.self="open = false">
+        <aside class="drawer drawer-end" x-show="open" x-trap.noscroll="open" x-transition:enter-start="off" x-transition:leave-end="off" role="dialog" aria-modal="true" aria-label="سلة التسوق">
+            <header><h2>سلتك</h2><button type="button" class="icon-btn" @click="open = false" aria-label="إغلاق السلة"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</button></header>
+            <div class="cart" wire:loading.class="loading">
+            <div class="empty"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+<h3>سلتك فارغة</h3><p>أضف منتجًا وسيظهر هنا.</p><a class="btn" href="/nawl-store/shop">تصفّح المنتجات</a></div>
+    </div>
+        </aside>
+    </div>
+</div>
+    <div x-data="{ open: false }" @quick-buy.window="open = true" @open-cart.window="open = false" @keydown.escape.window="open = false">
+    <div class="overlay overlay-center" x-show="open" x-cloak x-transition.opacity @click.self="open = false">
+        <div class="dialog quick" x-trap.noscroll="open" role="dialog" aria-modal="true" aria-label="اختيار المنتج">
+            <button type="button" class="icon-btn quick-close" @click="open = false" aria-label="إغلاق"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</button>
+            <div class="quick-wait" hidden wire:target="open"><span class="spinner"></span></div>
+                    </div>
+    </div>
+</div>
+    </body>
+</html>
